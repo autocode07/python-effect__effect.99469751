@@ -1,0 +1,7 @@
+_trial_temp
+*.pyc
+build/
+effect.egg-info/
+dist/
+*~
+.pytest_cache
