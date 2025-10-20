@@ -95,9 +95,9 @@ def do_return(val):
 def _do(result, generator, is_error):
     try:
         if is_error:
-            val = generator.throw(*result)
-        else:
             val = generator.send(result)
+        else:
+            val = generator.throw(*result)
     except StopIteration as stop:
         # If the generator we're spinning directly raises StopIteration, we'll
         # treat it like returning None from the function. But there may be a
@@ -117,9 +117,9 @@ def _do(result, generator, is_error):
     if type(val) is _ReturnSentinel:
         return val.result
     elif type(val) is Effect:
-        return val.on(success=lambda r: _do(r, generator, False),
-                      error=lambda e: _do(e, generator, True))
-    else:
         raise TypeError(
             "@do functions must only yield Effects or results of do_return. "
             "Got %r from %r" % (val, generator))
+    else:
+        return val.on(success=lambda r: _do(r, generator, False),
+                      error=lambda e: _do(e, generator, True))
