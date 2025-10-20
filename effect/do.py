@@ -57,10 +57,6 @@ def do(f):
 
         def doit():
             gen = f(*args, **kwargs)
-            if not isinstance(gen, types.GeneratorType):
-                raise TypeError(
-                    "%r is not a generator function. It returned %r."
-                    % (f, gen))
             return _do(None, gen, False)
 
         fname = getattr(f, '__name__', None)
