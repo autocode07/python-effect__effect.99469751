@@ -23,7 +23,6 @@ def perform_parallel_async(dispatcher, intent, box):
     results = [None] * len(effects)
 
     def succeed(index, result):
-        results[index] = result
         if next(num_results) + 1 == len(effects):
             box.succeed(results)
 
