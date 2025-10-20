@@ -51,11 +51,3 @@ def trampoline(f, *args, **kwargs):
     Given this asynchronous nature, return values of functions disappear into
     the void. This trampoline is for intrinsically side-effecting operations.
     """
-    while True:
-        bouncer = Bouncer()
-        f(bouncer, *args, **kwargs)
-        if bouncer.work is not None:
-            f, args, kwargs = bouncer.work
-        else:
-            bouncer._asynchronous = True
-            return
