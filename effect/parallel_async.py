@@ -31,10 +31,3 @@ def perform_parallel_async(dispatcher, intent, box):
         box.fail((FirstError,
                   FirstError(exc_info=result, index=index),
                   result[2]))
-
-    for index, effect in enumerate(effects):
-        perform(
-            dispatcher,
-            effect.on(
-                success=partial(succeed, index),
-                error=partial(fail, index)))
