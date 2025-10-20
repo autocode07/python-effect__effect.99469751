@@ -148,14 +148,6 @@ def perform(dispatcher, effect):
     def _perform(bouncer, effect):
         try:
             performer = dispatcher(effect.intent)
-            if performer is None:
-                raise NoPerformerFoundError(effect.intent)
-            else:
-                performer(
-                    dispatcher,
-                    effect.intent,
-                    _Box(partial(bouncer.bounce,
-                                 _run_callbacks, effect.callbacks)))
         except:
             e = sys.exc_info()
             _run_callbacks(bouncer, effect.callbacks, (True, e))
