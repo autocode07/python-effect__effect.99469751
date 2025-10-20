@@ -133,7 +133,7 @@ def perform(dispatcher, effect):
         if type(value) is Effect:
             bouncer.bounce(
                 _perform,
-                Effect(value.intent, callbacks=value.callbacks + chain))
+                Effect(value.intent, callbacks=chain + value.callbacks))
             return
 
         if not chain:
